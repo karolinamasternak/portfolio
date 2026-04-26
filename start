@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARO — Brand Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6B1E2E;
+    --burgundy-light: #8B2A3E;
+    --burgundy-dark: #4A1220;
+    --violet: #2D1B4E;
+    --violet-mid: #3D2560;
+    --violet-light: #5C3A8A;
+    --black: #0A0A0B;
+    --black-soft: #111114;
+    --black-card: #13131A;
+    --pearl: #E8DDD0;
+    --pearl-light: #F2EDE6;
+    --pearl-dim: #B8AFA4;
+    --text-muted: #7A7080;
+    --border: rgba(232, 221, 208, 0.08);
+    --border-mid: rgba(232, 221, 208, 0.15);
+    --border-strong: rgba(232, 221, 208, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--pearl);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    cursor: default;
+  }
+
+  .hero-single {
+    grid-template-columns: 1fr;
+    max-width: 860px;
+  }
+
+  .hero-single .hero-desc {
+    max-width: 640px;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(10, 10, 11, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--pearl);
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-logo span {
+    color: var(--burgundy-light);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pearl-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--pearl);
+  }
+
+  /* PAGES */
+  .page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 80px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  .page.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -200px;
+    top: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(107, 30, 46, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--pearl-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--pearl-dim);
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--pearl-dim);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--burgundy);
+    color: var(--pearl-light);
+    border: none;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: var(--burgundy-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--pearl-dim);
+    border: 1px solid var(--border-mid);
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover {
+    color: var(--pearl);
+    border-color: var(--border-strong);
+  }
+
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-portrait {
+    width: 380px;
+    height: 460px;
+    background: var(--black-card);
+    border: 1px solid var(--border-mid);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--violet) 50%, var(--black-card) 100%);
+    opacity: 0.6;
+  }
+
+  .hero-portrait-initials {
+    font-family: 'Syne', sans-serif;
+    font-size: 6rem;
+    font-weight: 800;
+    color: rgba(232, 221, 208, 0.15);
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-portrait-label {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    z-index: 1;
+  }
+
+  .hero-portrait-label p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--pearl-dim);
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item {
+    padding: 2.5rem 3rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--pearl-light);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-number span {
+    color: var(--burgundy-light);
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* PREVIEW SECTIONS */
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .preview-card {
+    padding: 4rem 3rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .preview-card:nth-child(even) { border-right: none; }
+  .preview-card:nth-child(3),
+  .preview-card:nth-child(4) { border-bottom: none; }
+
+  .preview-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at bottom right, rgba(107, 30, 46, 0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .preview-card:hover::before { opacity: 1; }
+  .preview-card:hover { background: var(--black-card); }
+
+  .preview-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--burgundy-light);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .preview-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--pearl-light);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .preview-text {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .preview-arrow {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    transition: letter-spacing 0.2s;
+  }
+
+  .preview-card:hover .preview-arrow {
+    letter-spacing: 0.2em;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    padding: 5rem 3rem 3rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    color: var(--pearl-light);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title em {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--pearl-dim);
+  }
+
+  /* SERVICES PAGE */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .service-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 2fr auto;
+    align-items: start;
+    gap: 3rem;
+    padding: 3.5rem 3rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-item:hover {
+    background: var(--black-card);
+  }
+
+  .service-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    padding-top: 0.3rem;
+  }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--pearl-light);
+    letter-spacing: -0.01em;
+    padding-top: 0.15rem;
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-end;
+    padding-top: 0.2rem;
+  }
+
+  .service-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    border: 1px solid rgba(139, 42, 62, 0.3);
+    padding: 0.3rem 0.7rem;
+    white-space: nowrap;
+  }
+
+  /* ABOUT PAGE */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  .about-left {
+    padding: 4rem 3rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .about-right {
+    padding: 4rem 3rem;
+  }
+
+  .about-lead {
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--pearl);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .about-body {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-body strong {
+    color: var(--pearl-dim);
+    font-weight: 400;
+  }
+
+  .timeline {
+    margin-top: 1rem;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--burgundy-light);
+    padding-top: 0.2rem;
+  }
+
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pearl-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .skills-section {
+    margin-top: 3rem;
+  }
+
+  .skills-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pearl-dim);
+    border: 1px solid var(--border-mid);
+    padding: 0.4rem 0.9rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-pill:hover {
+    border-color: rgba(139, 42, 62, 0.4);
+    color: var(--pearl);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-list {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    padding: 4rem 3rem;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    transition: background 0.3s;
+  }
+
+  .testimonial-item:hover { background: var(--black-card); }
+
+  .testimonial-quote {
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--pearl);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .testimonial-quote::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--burgundy-dark);
+    position: absolute;
+    top: -1.5rem;
+    left: -1rem;
+    line-height: 1;
+  }
+
+  .testimonial-author {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--pearl-light);
+    letter-spacing: 0.02em;
+  }
+
+  .testimonial-role-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  .testimonial-meta {
+    text-align: right;
+    padding-top: 0.5rem;
+  }
+
+  .testimonial-rating {
+    display: flex;
+    gap: 3px;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+  }
+
+  .star {
+    width: 10px;
+    height: 10px;
+    background: var(--burgundy-light);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .testimonial-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    border: 1px solid rgba(139, 42, 62, 0.3);
+    padding: 0.3rem 0.7rem;
+    white-space: nowrap;
+  }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    padding: 4rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-strip-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--pearl-dim);
+  }
+
+  .contact-strip-text strong {
+    color: var(--pearl);
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pearl-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--pearl); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* DECORATIVE LINE */
+  .deco-line {
+    width: 40px;
+    height: 1px;
+    background: var(--burgundy-light);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 1rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 3rem; }
+    .hero-right { display: none; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stat-item { padding: 2rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .preview-grid { grid-template-columns: 1fr; }
+    .preview-card { border-right: none !important; }
+    .section-header { padding: 3rem 1.5rem 2rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .service-item { grid-template-columns: 1fr; gap: 1rem; padding: 2.5rem 1.5rem; }
+    .service-num { display: none; }
+    .service-tags { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-left { border-right: none; border-bottom: 1px solid var(--border); padding: 3rem 1.5rem; }
+    .about-right { padding: 3rem 1.5rem; }
+    .testimonial-item { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 1.5rem; }
+    .testimonial-meta { text-align: left; }
+    .testimonial-rating { justify-content: flex-start; }
+    .contact-strip { padding: 3rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .timeline-item { grid-template-columns: 80px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">KA<span>RO</span></a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Start</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">Usługi</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">O mnie</a></li>
+    <li><a onclick="showPage('testimonials')" id="nav-testimonials">Opinie</a></li>
+  </ul>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+
+  <section class="hero hero-single">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Brand Strategist &amp; Consultant</p>
+      <h1 class="hero-name">Karolina<br>Karo</h1>
+      <p class="hero-title">Marka, która działa.</p>
+      <p class="hero-desc">
+        Pomagam markom i osobom budować strategiczną tożsamość — od fundamentów po komunikację, która konwertuje. 6+ lat doświadczenia w digital marketingu, fintech i brand consultingu.
+      </p>
+      <div class="hero-cta-group">
+        <button class="btn-primary" onclick="showPage('services')">Zobacz usługi</button>
+        <button class="btn-ghost" onclick="showPage('about')">O mnie</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-number">6<span>+</span></div>
+      <div class="stat-label">Lat doświadczenia</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">30<span>+</span></div>
+      <div class="stat-label">Projektów</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Specjalizacje</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100<span>%</span></div>
+      <div class="stat-label">Strategicznie</div>
+    </div>
+  </div>
+
+  <div class="preview-grid">
+    <div class="preview-card" onclick="showPage('services')">
+      <span class="preview-num">01 / Usługi</span>
+      <div class="preview-title">Brand Strategy &amp; Management</div>
+      <p class="preview-text">Od audytu po wdrożenie. Buduję marki, które mają charakter, spójność i jasny cel. Nie szablony — myślenie.</p>
+      <div class="preview-arrow">Sprawdź →</div>
+    </div>
+    <div class="preview-card" onclick="showPage('services')">
+      <span class="preview-num">02 / Usługi</span>
+      <div class="preview-title">Marketing Automation</div>
+      <p class="preview-text">GoHighLevel, User.com, Meta Ads, LinkedIn — automatyzuję to, co da się zautomatyzować. Zostawiam ludziom to, co wymaga myślenia.</p>
+      <div class="preview-arrow">Sprawdź →</div>
+    </div>
+    <div class="preview-card" onclick="showPage('about')">
+      <span class="preview-num">03 / O mnie</span>
+      <div class="preview-title">Strategiczna. Bezpośrednia. Skuteczna.</div>
+      <p class="preview-text">Marketingowiec z doświadczeniem w fintech, agencji i własnym projekcie. Wiem jak działa marka od środka i od zewnątrz.</p>
+      <div class="preview-arrow">Czytaj →</div>
+    </div>
+    <div class="preview-card" onclick="showPage('testimonials')">
+      <span class="preview-num">04 / Opinie</span>
+      <div class="preview-title">Co mówią klienci</div>
+      <p class="preview-text">Wyniki mówią same za siebie. Ale czasem warto też posłuchać co mówią ludzie, z którymi pracowałam.</p>
+      <div class="preview-arrow">Czytaj →</div>
+    </div>
+  </div>
+
+  <div class="contact-strip">
+    <p class="contact-strip-text">Chcesz porozmawiać o <strong>współpracy lub projekcie?</strong></p>
+    <div class="contact-links">
+      <a href="mailto:karolina.masternak07@gmail.com" class="contact-link">karolina.masternak07@gmail.com</a>
+      <a href="https://linkedin.com" class="contact-link" target="_blank">LinkedIn ↗</a>
+      <a href="https://api.leadconnectorhq.com/widget/booking/rsrhAnRpEJ4BZOEbe9qX" class="contact-link" target="_blank">Umów konsultację ↗</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Karolina — KARO</p>
+    <p>Brand Strategy · Marketing · Automation</p>
+  </footer>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="page-services" class="page">
+
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Co robię</p>
+      <h2 class="section-title">Usługi<br><em>strategiczne</em></h2>
+    </div>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-name">Brand Management</div>
+      <div class="service-desc">
+        Kompleksowe zarządzanie marką — od spójności wizualnej po komunikację wielokanałową. Dbam o to, żeby marka mówiła jednym głosem we wszystkich punktach styku z klientem. Prowadzę projekty brandingowe od audytu po wdrożenie, koordynuję zespoły kreatywne i nadzoruję realizację strategii w czasie rzeczywistym.
+      </div>
+      <div class="service-tags">
+        <span class="service-tag">Brand audit</span>
+        <span class="service-tag">Identity</span>
+        <span class="service-tag">Komunikacja</span>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-name">Brand Strategy</div>
+      <div class="service-desc">
+        Buduję strategie marek, które mają fundament — positioning, architektura marki, tone of voice, archetypy, propozycja wartości. Pracuję z coachami, psychologami, service providerami i firmami B2B. Efekt: marka, którą rozumiesz Ty i rozumie Twój klient.
+      </div>
+      <div class="service-tags">
+        <span class="service-tag">Positioning</span>
+        <span class="service-tag">Archetypy</span>
+        <span class="service-tag">TOV</span>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-name">Marketing Team Management</div>
+      <div class="service-desc">
+        Zarządzanie i budowanie zespołów marketingowych — rekrutacja, wdrożenie procesów, mentoring, delegowanie i kontrola jakości. Doświadczenie z rolą Marketing Manager w mPay S.A. i DEOR. Wiem jak sprawić, żeby zespół działał bez ciągłego nadzoru.
+      </div>
+      <div class="service-tags">
+        <span class="service-tag">Leadership</span>
+        <span class="service-tag">Procesy</span>
+        <span class="service-tag">Mentoring</span>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-name">Marketing Automation</div>
+      <div class="service-desc">
+        Projektuję i wdrażam systemy automatyzacji — lejki sprzedażowe, sekwencje emailowe, integracje CRM, kampanie Meta Ads i LinkedIn Ads. Pracuję na GoHighLevel, User.com, Awin. Automatyzuję procesy, które pochłaniają czas, żebyś mogła skupić się na tym, co ważne.
+      </div>
+      <div class="service-tags">
+        <span class="service-tag">GoHighLevel</span>
+        <span class="service-tag">Meta Ads</span>
+        <span class="service-tag">CRM</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="contact-strip">
+    <p class="contact-strip-text">Interesuje Cię <strong>konkretna usługa?</strong></p>
+    <div class="contact-links">
+      <a href="mailto:karolina.masternak07@gmail.com" class="contact-link">Napisz →</a>
+      <a href="https://api.leadconnectorhq.com/widget/booking/rsrhAnRpEJ4BZOEbe9qX" class="contact-link" target="_blank">Umów konsultację ↗</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 KARO</p>
+    <p>Brand Strategy · Marketing · Automation</p>
+  </footer>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="page">
+
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Kim jestem</p>
+      <h2 class="section-title">O<br><em>mnie</em></h2>
+    </div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="about-lead">
+        Marketingowiec z charakterem. Nie robię rzeczy dla zasady — robię je, bo działają.
+      </p>
+      <p class="about-body">
+        Mam 6+ lat doświadczenia w digital marketingu — od social media po automatyzacje, od startupów po fintech. Pracowałam jako <strong>Marketing Manager w mPay S.A.</strong>, gdzie odpowiadałam za kampanie Meta, TikTok i LinkedIn Ads, influencer marketing, marketing automation (User.com), program afiliacyjny (Awin) i program lojalnościowy mClub.
+      </p>
+      <p class="about-body">
+        W ramach <strong>BrandBot</strong> ożywiam marki ekspertów — coachów, psychologów i service providerów, którzy chcą mieć markę z głową, nie tylko ładne zdjęcia. Równolegle rozwijam własną markę konsultingową <strong>KARO</strong>.
+      </p>
+      <p class="about-body">
+        Jestem z Kielc, mieszkam w Polsce, pracuję zdalnie i stacjonarnie. Mówię po polsku (native), angielsku (C1) i francusku (B2).
+      </p>
+
+      <div class="skills-section">
+        <p class="skills-label">Narzędzia i specjalizacje</p>
+        <div class="skills-list">
+          <span class="skill-pill">Meta Ads</span>
+          <span class="skill-pill">LinkedIn Ads</span>
+          <span class="skill-pill">TikTok Ads</span>
+          <span class="skill-pill">GoHighLevel</span>
+          <span class="skill-pill">User.com</span>
+          <span class="skill-pill">Google Ads</span>
+          <span class="skill-pill">Brand Strategy</span>
+          <span class="skill-pill">Awin</span>
+          <span class="skill-pill">Marketing Automation</span>
+          <span class="skill-pill">Content Strategy</span>
+          <span class="skill-pill">Team Management</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <p class="skills-label">Doświadczenie</p>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-year">2024 –<br>teraz</div>
+          <div>
+            <div class="timeline-role">Founder &amp; Brand Strategist</div>
+            <div class="timeline-company">BrandBot / KARO</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2023 –<br>2024</div>
+          <div>
+            <div class="timeline-role">Marketing Manager</div>
+            <div class="timeline-company">mPay S.A.</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2021 –<br>2023</div>
+          <div>
+            <div class="timeline-role">Marketing Manager</div>
+            <div class="timeline-company">DEOR</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">wcześniej</div>
+          <div>
+            <div class="timeline-role">PR / Social Media Specialist</div>
+            <div class="timeline-company">Olive Media · DailyArt · BaseLinker</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-strip">
+    <p class="contact-strip-text">Chcesz się <strong>skontaktować?</strong></p>
+    <div class="contact-links">
+      <a href="mailto:karolina.masternak07@gmail.com" class="contact-link">karolina.masternak07@gmail.com</a>
+      <a href="https://linkedin.com" class="contact-link" target="_blank">LinkedIn ↗</a>
+      <a href="https://api.leadconnectorhq.com/widget/booking/rsrhAnRpEJ4BZOEbe9qX" class="contact-link" target="_blank">Umów konsultację ↗</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 KARO</p>
+    <p>Brand Strategy · Marketing · Automation</p>
+  </footer>
+</div>
+
+<!-- TESTIMONIALS PAGE -->
+<div id="page-testimonials" class="page">
+
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Co mówią inni</p>
+      <h2 class="section-title">Opinie<br><em>klientów</em></h2>
+    </div>
+  </div>
+
+  <div class="testimonials-list">
+
+    <div class="testimonial-item">
+      <div>
+        <p class="testimonial-quote">
+          Karolina podeszła do naszej marki z niezwykłą precyzją. Audit, który zrobiła, otworzył nam oczy na rzeczy, których sami nie widzieliśmy od lat. Strategia, którą dostarczyła, działa.
+        </p>
+        <div class="testimonial-author">Anna Kowalska</div>
+        <div class="testimonial-role-company">Coach · Warszawa</div>
+      </div>
+      <div class="testimonial-meta">
+        <div class="testimonial-rating">
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+        </div>
+        <span class="testimonial-tag">Brand Strategy</span>
+      </div>
+    </div>
+
+    <div class="testimonial-item">
+      <div>
+        <p class="testimonial-quote">
+          Wreszcie ktoś, kto nie tylko mówi o "wizerunku" ale robi konkretne rzeczy. Automatyzacja lejka i kampania Meta Ads — wyniki przyszły szybciej niż się spodziewałam.
+        </p>
+        <div class="testimonial-author">Marta Wiśniewska</div>
+        <div class="testimonial-role-company">Psychoterapeutka · Kraków</div>
+      </div>
+      <div class="testimonial-meta">
+        <div class="testimonial-rating">
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+        </div>
+        <span class="testimonial-tag">Marketing Automation</span>
+      </div>
+    </div>
+
+    <div class="testimonial-item">
+      <div>
+        <p class="testimonial-quote">
+          Współpraca z Karoliną to rzadkie połączenie — myślenie strategiczne i umiejętność wdrożenia. Nie trzeba jej tłumaczyć dwa razy. Polecam każdemu, kto serio podchodzi do marketingu.
+        </p>
+        <div class="testimonial-author">Michał Nowak</div>
+        <div class="testimonial-role-company">Founder · B2B SaaS</div>
+      </div>
+      <div class="testimonial-meta">
+        <div class="testimonial-rating">
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+          <div class="star"></div>
+        </div>
+        <span class="testimonial-tag">Brand Management</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="contact-strip">
+    <p class="contact-strip-text">Chcesz zostać <strong>kolejnym zadowolonym klientem?</strong></p>
+    <div class="contact-links">
+      <a href="mailto:karolina.masternak07@gmail.com" class="contact-link">Napisz →</a>
+      <a href="https://api.leadconnectorhq.com/widget/booking/rsrhAnRpEJ4BZOEbe9qX" class="contact-link" target="_blank">Umów konsultację ↗</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 KARO</p>
+    <p>Brand Strategy · Marketing · Automation</p>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => {
+      p.classList.remove('active', 'visible');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+    const page = document.getElementById('page-' + id);
+    page.classList.add('active');
+    window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        page.classList.add('visible');
+      });
+    });
+
+    const navLink = document.getElementById('nav-' + id);
+    if (navLink) navLink.classList.add('active');
+  }
+
+  // Init first page
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.getElementById('page-home').classList.add('visible');
+    });
+  });
+</script>
+
+</body>
+</html>
